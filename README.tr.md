@@ -8,6 +8,7 @@
 
 ![Platform](https://img.shields.io/badge/Platform-iOS-152238?style=for-the-badge&logo=apple&logoColor=white)
 ![Durum](https://img.shields.io/badge/Durum-Yay%C4%B1n%20Haz%C4%B1rl%C4%B1%C4%9F%C4%B1-D97706?style=for-the-badge)
+![Yerel veri](https://img.shields.io/badge/Veri-Yerel%20%C3%96ncelikli-166853?style=for-the-badge)
 
 [English](README.md) · [Türkçe](README.tr.md) · [Gizlilik politikası](https://github.com/AtillaPoyraz/monease-site/blob/main/privacy-tr.html) · [Destek](https://github.com/AtillaPoyraz/monease-site/blob/main/support-tr.html)
 
@@ -27,6 +28,21 @@ Monease, iOS için bağımsız geliştirilen bir kişisel finans takip uygulamas
 
 ## Teknik yaklaşım
 
+Aşağıdaki işlevsel mimari, kamuya açık ürün davranışını özetler; uygulamanın özel kaynak kodu veya uygulama ayrıntılarını göstermez.
+
+```mermaid
+flowchart TD
+    A["Monease iOS"] --> B["Gelir, gider ve bütçe kayıtları"]
+    A --> C["Planlı faturalar ve beklenen gelir"]
+    B --> D["Cihaz üzerinde SwiftData depolama"]
+    C --> D
+    D --> E["Harcama özetleri ve nakit akışı tahminleri"]
+    A --> F["Apple uygulama içi satın alma"]
+    F --> G["RevenueCat"]
+    G --> H["Premium erişim durumu"]
+    H --> A
+```
+
 | Bileşen | İşlev |
 | --- | --- |
 | SwiftData | Finans kayıtlarının cihaz üzerinde saklanması |
@@ -34,7 +50,14 @@ Monease, iOS için bağımsız geliştirilen bir kişisel finans takip uygulamas
 | Apple uygulama içi satın alma | Abonelik işlemleri |
 | RevenueCat | Satın alma doğrulaması, geri yükleme ve Premium erişim yönetimi |
 
-Finans kayıtları yerel olarak saklanır; uygulama banka hesaplarına bağlanmaz. Kullanıcının manuel finans kayıtları RevenueCat'e aktarılmaz. Abonelik işlemlerine ilişkin veri akışları ve diğer ayrıntılar [gizlilik politikasında](https://github.com/AtillaPoyraz/monease-site/blob/main/privacy-tr.html) açıklanır.
+## Ürün tasarım kararları
+
+- **Yerel öncelikli finans kayıtları:** Manuel finans kayıtları kullanıcının cihazında saklanır.
+- **Banka bağlantısı yok:** Uygulama banka hesaplarına bağlanmaz.
+- **Finans verileri ve abonelik işlemlerinin ayrımı:** Manuel finans kayıtları RevenueCat'e aktarılmaz; satın alma verileri ayrı olarak işlenir.
+- **Şeffaf tahminler:** Nakit akışı tahminleri girilen kayıtlara dayanır; gelecekteki sonuçları garanti etmez.
+
+Abonelik işlemlerine ilişkin veri akışları ve diğer ayrıntılar [gizlilik politikasında](https://github.com/AtillaPoyraz/monease-site/blob/main/privacy-tr.html) açıklanır.
 
 ## Yayın durumu
 
